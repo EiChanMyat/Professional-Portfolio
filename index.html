@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ei Chan Myat | Software Engineering Student</title>
+<meta name="description" content="Portfolio of Ei Chan Myat, a Software Engineering student in Yangon who builds full-stack web apps.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💻</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#faf8f5;--surface:#fff;--ink:#1f1d2b;--muted:#625f70;--line:#e6e1da;--accent:#8a3b5e;--accent-ink:#fff;--soft:#f3e8ee;
+--serif:'Fraunces',Georgia,'Times New Roman',serif;--sans:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15131c;--surface:#1e1b27;--ink:#f1eef5;--muted:#a9a4b8;--line:#322e3f;--accent:#e08fb1;--accent-ink:#1a1220;--soft:#2b2233;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#15131c;--surface:#1e1b27;--ink:#f1eef5;--muted:#a9a4b8;--line:#322e3f;--accent:#e08fb1;--accent-ink:#1a1220;--soft:#2b2233;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{background:var(--bg);color:var(--ink);font:400 1rem/1.65 var(--sans);padding:env(safe-area-inset-top,0) env(safe-area-inset-right,0) env(safe-area-inset-bottom,0) env(safe-area-inset-left,0)}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.2}
+header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.logo{font:600 1.1rem var(--serif);text-decoration:none}
+nav ul{display:flex;gap:22px;list-style:none;padding:0;font-size:.9rem;overflow-x:auto}
+nav a{text-decoration:none;color:var(--muted);white-space:nowrap}nav a:hover{color:var(--accent)}
+#theme{background:none;border:1px solid var(--line);color:var(--ink);border-radius:999px;width:36px;height:36px;cursor:pointer;flex:none}
+.hero{display:grid;grid-template-columns:1.4fr 1fr;gap:56px;align-items:center;padding:88px 0 72px}
+.eyebrow{color:var(--accent);font-weight:600;font-size:.85rem;letter-spacing:.08em;text-transform:uppercase}
+.hero h1{font-size:clamp(2.4rem,6vw,3.9rem);margin:12px 0 10px}
+.motto{font:italic 500 1.35rem var(--serif);color:var(--accent);margin-bottom:16px}
+.lead{color:var(--muted);max-width:52ch}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-block;padding:11px 22px;border-radius:8px;font-weight:600;font-size:.95rem;text-decoration:none;border:1px solid var(--accent)}
+.btn.p{background:var(--accent);color:var(--accent-ink)}.btn.s{color:var(--accent)}
+.btn:hover{opacity:.88}
+.photo{justify-self:center;width:min(100%,340px);aspect-ratio:1;border-radius:24px;object-fit:cover;box-shadow:16px 16px 0 var(--soft);border:1px solid var(--line)}
+section{padding:72px 0;border-top:1px solid var(--line)}
+section>.wrap>h2{font-size:2rem;margin-bottom:8px}
+.sub{color:var(--muted);margin-bottom:36px;max-width:60ch}
+.about{display:grid;grid-template-columns:1.5fr 1fr;gap:48px}
+.about p+p{margin-top:14px}
+.facts{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px;list-style:none;padding-left:22px;align-self:start}
+.facts li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:.92rem}
+.facts li:last-child{border:0}.facts span{color:var(--muted)}.facts b{font-weight:500;text-align:right}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:24px;display:flex;flex-direction:column;gap:10px;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-3px);box-shadow:0 10px 30px rgba(0,0,0,.08)}
+.card h3{font-size:1.2rem}.card p{color:var(--muted);font-size:.95rem}
+.role{font-size:.8rem;font-weight:600;color:var(--accent)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0}
+.tags li{font-size:.78rem;padding:3px 10px;border-radius:999px;background:var(--soft);color:var(--ink)}
+.links{margin-top:auto;display:flex;gap:16px;font-size:.9rem;font-weight:600;padding-top:6px}
+.links a{color:var(--accent);text-decoration:none}.links a:hover{text-decoration:underline}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.skills h3{font-size:1rem;margin-bottom:10px;font-family:var(--sans)}
+.skills .tags li{background:var(--surface);border:1px solid var(--line)}
+.skills .tags li.l{border-style:dashed;color:var(--muted)}
+.note{font-size:.82rem;color:var(--muted);margin-top:18px}
+.tl{list-style:none;padding:0;border-left:2px solid var(--line);margin-left:6px}
+.tl li{position:relative;padding:0 0 30px 26px}
+.tl li:before{content:"";position:absolute;left:-7px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--accent)}
+.tl h3{font-size:1.1rem}.tl small{color:var(--muted);display:block;margin:2px 0 6px}
+.tl p{color:var(--muted);font-size:.95rem}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+.contact{text-align:center}.contact .sub{margin-inline:auto}
+.contact .cta{justify-content:center}
+footer{padding:28px 0;border-top:1px solid var(--line);text-align:center;color:var(--muted);font-size:.85rem}
+.rv{opacity:0;transform:translateY(14px);transition:opacity .6s,transform .6s}.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}.card{transition:none}}
+@media(max-width:800px){.hero,.about,.two{grid-template-columns:1fr;gap:36px}.hero{padding:48px 0}.photo{order:-1;width:220px}nav ul{display:none}section{padding:56px 0}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><nav>
+<a class="logo" href="#top">Ei Chan Myat</a>
+<ul><li><a href="#about">About</a></li><li><a href="#skills">Skills</a></li><li><a href="#projects">Projects</a></li><li><a href="#education">Education</a></li><li><a href="#community">Community</a></li><li><a href="#contact">Contact</a></li></ul>
+<button id="theme" aria-label="Toggle light and dark theme">◐</button>
+</nav></div></header>
+
+<main id="top">
+<div class="wrap hero">
+<div>
+<p class="eyebrow">Software Engineering Student</p>
+<h1>Ei Chan Myat</h1>
+<p class="motto">I love making ideas come true.</p>
+<p class="lead">I build full-stack web apps at the University of Information Technology in Yangon. I’m looking for an internship where I can learn from a great team and ship useful software.</p>
+<div class="cta"><a class="btn p" href="#contact">Get in touch</a><a class="btn s" href="resume.pdf" target="_blank" rel="noopener">Download CV</a></div>
+</div>
+<img class="photo" src="profile.jpg" alt="Portrait of Ei Chan Myat" width="340" height="340">
+</div>
+
+<section id="about"><div class="wrap">
+<h2>About me</h2><p class="sub">Curious, hardworking and always learning.</p>
+<div class="about">
+<div class="rv">
+<p>I’m a fifth-year Software Engineering student at UIT in Yangon. I started with Java and PHP, then grew into full-stack web development.</p>
+<p>What I enjoy most is turning an idea into something people can actually use, like Toma, my gamified habit-tracking app.</p>
+<p>I’m also learning Japanese. I passed JLPT N4 and I’m preparing for N3, partly because I admire the discipline, punctuality and teamwork of Japanese work culture. Colleagues can count on me to be honest, responsible and eager to learn.</p>
+</div>
+<ul class="facts rv">
+<li><span>Location</span><b>Yangon, Myanmar</b></li>
+<li><span>Studying</span><b>Software Engineering, UIT</b></li>
+<li><span>Languages</span><b>English, Japanese (N4)</b></li>
+<li><span>Learning</span><b>TypeScript, Next.js, Python</b></li>
+<li><span>Outside code</span><b>Photography, chess</b></li>
+</ul>
+</div></div></section>
+
+<section id="skills"><div class="wrap">
+<h2>Skills</h2><p class="sub">The tools I use most, and the ones I’m growing into.</p>
+<div class="skills rv">
+<div><h3>Languages</h3><ul class="tags"><li>Java</li><li>PHP</li><li>JavaScript</li><li class="l">Python</li><li class="l">TypeScript</li></ul></div>
+<div><h3>Frontend</h3><ul class="tags"><li>HTML</li><li>CSS</li><li>React</li><li>Bootstrap</li><li>jQuery</li><li class="l">Next.js</li><li>Tailwind CSS</li></ul></div>
+<div><h3>Data and backend</h3><ul class="tags"><li>MySQL</li><li>MongoDB</li><li>Supabase</li><li class="l">FastAPI</li><li class="l">REST APIs</li></ul></div>
+<div><h3>Tools</h3><ul class="tags"><li>Git</li><li>GitHub</li><li class="l">YOLOv8</li></ul></div>
+</div>
+<p class="note">Solid chips are tools I’m comfortable with. Dashed chips are ones I’m still learning.</p>
+</div></section>
+
+<section id="projects"><div class="wrap">
+<h2>Projects</h2><p class="sub">A selection of what I’ve built, from full-stack apps to a camera-based energy-saving system.</p>
+<div class="grid">
+<article class="card rv"><span class="role">Full-stack developer</span><h3>Deli App</h3><p>A multi-role food delivery platform for Yangon with login, search, live order tracking and an admin dashboard.</p><ul class="tags"><li>Next.js</li><li>TypeScript</li><li>MongoDB</li></ul><div class="links"><a href="https://github.com/LAPyae23/deli_app" target="_blank" rel="noopener">GitHub ↗</a></div></article>
+<article class="card rv"><span class="role">Front-end and UI developer</span><h3>Smart Energy-Saving System</h3><p>Detects whether a room is occupied from a webcam feed with YOLOv8, then saves energy automatically through a FastAPI backend.</p><ul class="tags"><li>Python</li><li>YOLOv8</li><li>FastAPI</li></ul><div class="links"><a href="https://github.com/MinnThikeTunn/Vision-based-Smart-Energy-saving-system" target="_blank" rel="noopener">GitHub ↗</a></div></article>
+<article class="card rv"><span class="role">Software developer</span><h3>Toma: Habit Tracker</h3><p>A gamified self-care app with a focus timer, mood journal, to-do list, money tracker and achievements.</p><ul class="tags"><li>HTML</li><li>Tailwind CSS</li><li>JavaScript</li><li>Supabase</li></ul><div class="links"><a href="https://toma-self-improve-og.vercel.app/" target="_blank" rel="noopener">Live demo ↗</a></div></article>
+<article class="card rv"><span class="role">Software developer</span><h3>Employee Task Management</h3><p>Manages employees and tasks, with attendance, daily reports, notifications and chat. Built on an open-source base.</p><ul class="tags"><li>PHP</li><li>MySQL</li><li>Bootstrap</li><li>jQuery</li></ul><div class="links"><a href="https://etms-demo.great-site.net" target="_blank" rel="noopener">Live demo ↗</a></div></article>
+<article class="card rv"><span class="role">Developer</span><h3>Snake Game</h3><p>A playable snake game where you eat apples to grow. A small project built for fun.</p><ul class="tags"><li>JavaScript</li></ul><div class="links"><a href="https://snake-game-lac.vercel.app/" target="_blank" rel="noopener">Play it ↗</a></div></article>
+<article class="card rv"><span class="role">Web developer</span><h3>Pixel Desktop Portfolio</h3><p>My first portfolio, built as a playful retro desktop with windows, icons and a terminal.</p><ul class="tags"><li>React</li><li>TypeScript</li><li>Tailwind CSS</li></ul><div class="links"><a href="https://portfilio-building.vercel.app/" target="_blank" rel="noopener">Live site ↗</a></div></article>
+</div></div></section>
+
+<section id="education"><div class="wrap">
+<h2>Education and certificates</h2><p class="sub">Formal study plus the languages I’ve certified.</p>
+<div class="two">
+<ul class="tl rv">
+<li><h3>Software Engineering</h3><small>University of Information Technology, Yangon · 2022 – Present</small><p>Fifth year, with four years completed. Coursework includes Computer Vision, Data Analysis and Management, Distributed Programming and Software Construction and Evolution.</p></li>
+</ul>
+<ul class="tl rv">
+<li><h3>FE Exam (ITPEC), passed</h3><small>Myanmar Computer Professionals Association · November 2026</small><p>Listed among the successful candidates.</p></li>
+<li><h3>JLPT N4, passed</h3><small>Japan Foundation and JEES · 2023</small><p>Now studying for N3.</p></li>
+<li><h3>Cambridge English: Key (KET)</h3><small>Cambridge Assessment English · 2018</small><p>CEFR A2, Pass with Merit.</p></li>
+</ul>
+</div></div></section>
+
+<section id="community"><div class="wrap">
+<h2>Community and activities</h2><p class="sub">Teamwork and giving back matter to me as much as code.</p>
+<div class="grid">
+<article class="card rv"><h3>UIT Fresher Welcome 2024</h3><p>Event volunteer. Received a Certificate of Appreciation from UIT for dedication, time and effort.</p></article>
+<article class="card rv"><h3>Htamane Festival</h3><p>Volunteered at this school festival event.</p></article>
+<article class="card rv"><h3>Regular blood donor</h3><p>Has donated blood 8 times so far.</p></article>
+<article class="card rv"><h3>Photography and chess clubs</h3><p>Member of both clubs.</p></article>
+</div></div></section>
+
+<section id="contact" class="contact"><div class="wrap">
+<h2>Let’s work together</h2><p class="sub">I’m open to internship opportunities. Send me a message and I’ll reply as soon as I can.</p>
+<div class="cta"><a class="btn p" href="mailto:eichanmyat2020@gmail.com">eichanmyat2020@gmail.com</a><a class="btn s" href="https://www.linkedin.com/in/ei-chan-myat-6126a844b" target="_blank" rel="noopener">LinkedIn</a><a class="btn s" href="https://github.com/EiChanMyat" target="_blank" rel="noopener">GitHub</a></div>
+</div></section>
+</main>
+<footer><div class="wrap">© <span id="y">2026</span> Ei Chan Myat · Yangon, Myanmar</div></footer>
+
+<script>
+(function(){
+var r=document.documentElement;
+try{var t=localStorage.getItem('theme');if(t)r.setAttribute('data-theme',t)}catch(e){}
+document.getElementById('theme').addEventListener('click',function(){
+var dark=r.getAttribute('data-theme')?r.getAttribute('data-theme')==='dark':matchMedia('(prefers-color-scheme:dark)').matches;
+var n=dark?'light':'dark';r.setAttribute('data-theme',n);try{localStorage.setItem('theme',n)}catch(e){}});
+document.getElementById('y').textContent=new Date().getFullYear();
+var els=document.querySelectorAll('.rv');
+if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+els.forEach(function(e){io.observe(e)});
+})();
+</script>
+</body>
+</html>
