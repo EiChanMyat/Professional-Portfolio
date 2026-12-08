@@ -14,7 +14,7 @@ I love making ideas come true. This site presents my skills, projects, education
 - Light and dark mode, with a toggle in the top bar
 - Language switcher for English, Japanese (日本語) and Myanmar (မြန်မာ). The choice is remembered, and the first visit follows the browser language
 - Sections for About, Skills, Projects, Education and certificates, Community, and Contact
-- Project cards with live demo and GitHub links
+- Project cards with live demo and GitHub links, and swipeable screenshot galleries
 - Downloadable CV (`resume.pdf`)
 - Smooth scroll, reveal animations that respect reduced-motion settings, and accessible markup
 
@@ -30,6 +30,7 @@ I love making ideas come true. This site presents my skills, projects, education
 ```
 .
 ├── index.html    # the whole site: markup, styles and a small script
+├── img/projects/ # project screenshots (WebP)
 ├── profile.jpg   # profile photo
 ├── resume.pdf    # downloadable CV
 └── README.md
