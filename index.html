@@ -8,7 +8,7 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💻</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600&family=Inter:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+Myanmar:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#faf8f5;--surface:#fff;--ink:#1f1d2b;--muted:#625f70;--line:#e6e1da;--accent:#8a3b5e;--accent-ink:#fff;--soft:#f3e8ee;
 --serif:'Fraunces',Georgia,'Times New Roman',serif;--sans:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color-scheme:light}
@@ -70,98 +70,182 @@ footer{padding:28px 0;border-top:1px solid var(--line);text-align:center;color:v
 .rv{opacity:0;transform:translateY(14px);transition:opacity .6s,transform .6s}.rv.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}.card{transition:none}}
 @media(max-width:800px){.hero,.about,.two{grid-template-columns:1fr;gap:36px}.hero{padding:48px 0}.photo{order:-1;width:220px}nav ul{display:none}section{padding:56px 0}}
+.tools{display:flex;align-items:center;gap:10px;flex:none}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.lang button{background:none;border:0;color:var(--muted);font:500 .8rem var(--sans);padding:0 12px;height:34px;cursor:pointer;white-space:nowrap}
+.lang button:hover{color:var(--accent)}
+.lang button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+.lang button[data-l="ja"]{font-family:'Noto Sans JP',var(--sans)}.lang button[data-l="my"]{font-family:'Noto Sans Myanmar',var(--sans)}
+:root[lang="ja"]{--serif:'Noto Sans JP','Hiragino Sans','Yu Gothic',sans-serif;--sans:'Noto Sans JP','Hiragino Sans','Yu Gothic','Inter',sans-serif}
+:root[lang="my"]{--serif:'Noto Sans Myanmar','Myanmar Text',sans-serif;--sans:'Noto Sans Myanmar','Myanmar Text','Inter',sans-serif}
+:root[lang="ja"] body{line-height:1.85}
+:root[lang="my"] body{line-height:2.05}
+:root[lang="my"] h1,:root[lang="my"] h2,:root[lang="my"] h3{line-height:1.7}
+:root[lang="ja"] .motto,:root[lang="my"] .motto{font-style:normal}
+:root[lang="ja"] .eyebrow,:root[lang="my"] .eyebrow{letter-spacing:0;text-transform:none}
+@media(max-width:480px){.logo{display:none}.lang button{padding:0 9px}}
 </style>
 </head>
 <body>
 <header><div class="wrap"><nav>
 <a class="logo" href="#top">Ei Chan Myat</a>
-<ul><li><a href="#about">About</a></li><li><a href="#skills">Skills</a></li><li><a href="#projects">Projects</a></li><li><a href="#education">Education</a></li><li><a href="#community">Community</a></li><li><a href="#contact">Contact</a></li></ul>
-<button id="theme" aria-label="Toggle light and dark theme">◐</button>
+<ul><li><a href="#about" data-i18n="n_about">About</a></li><li><a href="#skills" data-i18n="n_skills">Skills</a></li><li><a href="#projects" data-i18n="n_projects">Projects</a></li><li><a href="#education" data-i18n="n_education">Education</a></li><li><a href="#community" data-i18n="n_community">Community</a></li><li><a href="#contact" data-i18n="n_contact">Contact</a></li></ul>
+<div class="tools">
+<div class="lang" id="lang" role="group" aria-label="Language" data-i18n-aria="lang"><button type="button" data-l="en" aria-pressed="true">EN</button><button type="button" data-l="ja" aria-pressed="false" lang="ja">日本語</button><button type="button" data-l="my" aria-pressed="false" lang="my">မြန်မာ</button></div>
+<button id="theme" aria-label="Toggle light and dark theme" data-i18n-aria="theme">◐</button>
+</div>
 </nav></div></header>
 
 <main id="top">
 <div class="wrap hero">
 <div>
-<p class="eyebrow">Software Engineering Student</p>
+<p class="eyebrow" data-i18n="eye">Software Engineering Student</p>
 <h1>Ei Chan Myat</h1>
-<p class="motto">I love making ideas come true.</p>
-<p class="lead">I build full-stack web apps at the University of Information Technology in Yangon. I’m looking for an internship where I can learn from a great team and ship useful software.</p>
-<div class="cta"><a class="btn p" href="#contact">Get in touch</a><a class="btn s" href="resume.pdf" target="_blank" rel="noopener">Download CV</a></div>
+<p class="motto" data-i18n="motto">I love making ideas come true.</p>
+<p class="lead" data-i18n="lead">I build full-stack web apps at the University of Information Technology in Yangon. I’m looking for an internship where I can learn from a great team and ship useful software.</p>
+<div class="cta"><a class="btn p" href="#contact" data-i18n="cta1">Get in touch</a><a class="btn s" href="resume.pdf" target="_blank" rel="noopener" data-i18n="cta2">Download CV</a></div>
 </div>
-<img class="photo" src="profile.jpg" alt="Portrait of Ei Chan Myat" width="340" height="340">
+<img class="photo" src="profile.jpg" alt="Portrait of Ei Chan Myat" data-i18n-alt="alt" width="340" height="340">
 </div>
 
 <section id="about"><div class="wrap">
-<h2>About me</h2><p class="sub">Curious, hardworking and always learning.</p>
+<h2 data-i18n="h_about">About me</h2><p class="sub" data-i18n="sub_about">Curious, hardworking and always learning.</p>
 <div class="about">
 <div class="rv">
-<p>I’m a fifth-year Software Engineering student at UIT in Yangon. I started with Java and PHP, then grew into full-stack web development.</p>
-<p>What I enjoy most is turning an idea into something people can actually use, like Toma, my gamified habit-tracking app.</p>
-<p>I’m also learning Japanese. I passed JLPT N4 and I’m preparing for N3, partly because I admire the discipline, punctuality and teamwork of Japanese work culture. Colleagues can count on me to be honest, responsible and eager to learn.</p>
+<p data-i18n="a1">I’m a fifth-year Software Engineering student at UIT in Yangon. I started with Java and PHP, then grew into full-stack web development.</p>
+<p data-i18n="a2">What I enjoy most is turning an idea into something people can actually use, like Toma, my gamified habit-tracking app.</p>
+<p data-i18n="a3">I’m also learning Japanese. I passed JLPT N4 and I’m preparing for N3, partly because I admire the discipline, punctuality and teamwork of Japanese work culture. Colleagues can count on me to be honest, responsible and eager to learn.</p>
 </div>
 <ul class="facts rv">
-<li><span>Location</span><b>Yangon, Myanmar</b></li>
-<li><span>Studying</span><b>Software Engineering, UIT</b></li>
-<li><span>Languages</span><b>English, Japanese (N4)</b></li>
-<li><span>Learning</span><b>TypeScript, Next.js, Python</b></li>
-<li><span>Outside code</span><b>Photography, chess</b></li>
+<li><span data-i18n="f1">Location</span><b data-i18n="f1v">Yangon, Myanmar</b></li>
+<li><span data-i18n="f2">Studying</span><b data-i18n="f2v">Software Engineering, UIT</b></li>
+<li><span data-i18n="f3">Languages</span><b data-i18n="f3v">English, Japanese (N4)</b></li>
+<li><span data-i18n="f4">Learning</span><b>TypeScript, Next.js, Python</b></li>
+<li><span data-i18n="f5">Outside code</span><b data-i18n="f5v">Photography, chess</b></li>
 </ul>
 </div></div></section>
 
 <section id="skills"><div class="wrap">
-<h2>Skills</h2><p class="sub">The tools I use most, and the ones I’m growing into.</p>
+<h2 data-i18n="h_skills">Skills</h2><p class="sub" data-i18n="sub_skills">The tools I use most, and the ones I’m growing into.</p>
 <div class="skills rv">
-<div><h3>Languages</h3><ul class="tags"><li>Java</li><li>PHP</li><li>JavaScript</li><li class="l">Python</li><li class="l">TypeScript</li></ul></div>
-<div><h3>Frontend</h3><ul class="tags"><li>HTML</li><li>CSS</li><li>React</li><li>Bootstrap</li><li>jQuery</li><li class="l">Next.js</li><li>Tailwind CSS</li></ul></div>
-<div><h3>Data and backend</h3><ul class="tags"><li>MySQL</li><li>MongoDB</li><li>Supabase</li><li class="l">FastAPI</li><li class="l">REST APIs</li></ul></div>
-<div><h3>Tools</h3><ul class="tags"><li>Git</li><li>GitHub</li><li class="l">YOLOv8</li></ul></div>
+<div><h3 data-i18n="sk1">Languages</h3><ul class="tags"><li>Java</li><li>PHP</li><li>JavaScript</li><li class="l">Python</li><li class="l">TypeScript</li></ul></div>
+<div><h3 data-i18n="sk2">Frontend</h3><ul class="tags"><li>HTML</li><li>CSS</li><li>React</li><li>Bootstrap</li><li>jQuery</li><li class="l">Next.js</li><li>Tailwind CSS</li></ul></div>
+<div><h3 data-i18n="sk3">Data and backend</h3><ul class="tags"><li>MySQL</li><li>MongoDB</li><li>Supabase</li><li class="l">FastAPI</li><li class="l">REST APIs</li></ul></div>
+<div><h3 data-i18n="sk4">Tools</h3><ul class="tags"><li>Git</li><li>GitHub</li><li class="l">YOLOv8</li></ul></div>
 </div>
-<p class="note">Solid chips are tools I’m comfortable with. Dashed chips are ones I’m still learning.</p>
+<p class="note" data-i18n="note">Solid chips are tools I’m comfortable with. Dashed chips are ones I’m still learning.</p>
 </div></section>
 
 <section id="projects"><div class="wrap">
-<h2>Projects</h2><p class="sub">A selection of what I’ve built, from full-stack apps to a camera-based energy-saving system.</p>
+<h2 data-i18n="h_projects">Projects</h2><p class="sub" data-i18n="sub_projects">A selection of what I’ve built, from full-stack apps to a camera-based energy-saving system.</p>
 <div class="grid">
-<article class="card rv"><span class="role">Front-end and admin dashboard developer</span><h3>Deli App</h3><p>A multi-role food delivery platform for Yangon with four user types (customer, restaurant, rider and admin), search, live order tracking and an admin dashboard.</p><ul class="tags"><li>Next.js</li><li>TypeScript</li><li>MongoDB</li></ul><div class="links"><a href="https://deli-app-eta.vercel.app/" target="_blank" rel="noopener">Live demo ↗</a><a href="https://github.com/LAPyae23/deli_app" target="_blank" rel="noopener">GitHub ↗</a></div></article>
-<article class="card rv"><span class="role">Front-end and UI developer</span><h3>Smart Energy-Saving System</h3><p>Detects whether a room is occupied from a webcam feed with YOLOv8, then saves energy automatically through a FastAPI backend.</p><ul class="tags"><li>Python</li><li>YOLOv8</li><li>FastAPI</li></ul><div class="links"><a href="https://github.com/MinnThikeTunn/Vision-based-Smart-Energy-saving-system" target="_blank" rel="noopener">GitHub ↗</a></div></article>
-<article class="card rv"><span class="role">Software developer</span><h3>Toma: Habit Tracker</h3><p>A gamified self-care app with a focus timer, mood journal, to-do list, money tracker and achievements.</p><ul class="tags"><li>HTML</li><li>Tailwind CSS</li><li>JavaScript</li><li>Supabase</li></ul><div class="links"><a href="https://toma-self-improve-og.vercel.app/" target="_blank" rel="noopener">Live demo ↗</a></div></article>
-<article class="card rv"><span class="role">Software developer</span><h3>Employee Task Management</h3><p>Manages employees and tasks, with attendance, daily reports, notifications and chat. Built on an open-source base.</p><ul class="tags"><li>PHP</li><li>MySQL</li><li>Bootstrap</li><li>jQuery</li></ul><div class="links"><a href="https://etms-demo.great-site.net" target="_blank" rel="noopener">Live demo ↗</a></div></article>
-<article class="card rv"><span class="role">Developer</span><h3>Snake Game</h3><p>A playable snake game where you eat apples to grow. A small project built for fun.</p><ul class="tags"><li>JavaScript</li></ul><div class="links"><a href="https://snake-game-lac.vercel.app/" target="_blank" rel="noopener">Play it ↗</a></div></article>
-<article class="card rv"><span class="role">Web developer</span><h3>Pixel Desktop Portfolio</h3><p>My first portfolio, built as a playful retro desktop with windows, icons and a terminal.</p><ul class="tags"><li>React</li><li>TypeScript</li><li>Tailwind CSS</li></ul><div class="links"><a href="https://portfilio-building.vercel.app/" target="_blank" rel="noopener">Live site ↗</a></div></article>
+<article class="card rv"><span class="role" data-i18n="r1">Front-end and admin dashboard developer</span><h3>Deli App</h3><p data-i18n="p1">A multi-role food delivery platform for Yangon with four user types (customer, restaurant, rider and admin), search, live order tracking and an admin dashboard.</p><ul class="tags"><li>Next.js</li><li>TypeScript</li><li>MongoDB</li></ul><div class="links"><a href="https://deli-app-eta.vercel.app/" target="_blank" rel="noopener" data-i18n="l_demo">Live demo ↗</a><a href="https://github.com/LAPyae23/deli_app" target="_blank" rel="noopener">GitHub ↗</a></div></article>
+<article class="card rv"><span class="role" data-i18n="r2">Front-end and UI developer</span><h3>Smart Energy-Saving System</h3><p data-i18n="p2">Detects whether a room is occupied from a webcam feed with YOLOv8, then saves energy automatically through a FastAPI backend.</p><ul class="tags"><li>Python</li><li>YOLOv8</li><li>FastAPI</li></ul><div class="links"><a href="https://github.com/MinnThikeTunn/Vision-based-Smart-Energy-saving-system" target="_blank" rel="noopener">GitHub ↗</a></div></article>
+<article class="card rv"><span class="role" data-i18n="r3">Software developer</span><h3>Toma: Habit Tracker</h3><p data-i18n="p3">A gamified self-care app with a focus timer, mood journal, to-do list, money tracker and achievements.</p><ul class="tags"><li>HTML</li><li>Tailwind CSS</li><li>JavaScript</li><li>Supabase</li></ul><div class="links"><a href="https://toma-self-improve-og.vercel.app/" target="_blank" rel="noopener" data-i18n="l_demo">Live demo ↗</a><a href="https://github.com/EiChanMyat/TomaSelfImprove" target="_blank" rel="noopener">GitHub ↗</a></div></article>
+<article class="card rv"><span class="role" data-i18n="r3">Software developer</span><h3>Employee Task Management</h3><p data-i18n="p4">Manages employees and tasks, with attendance, daily reports, notifications and chat. Built on an open-source base.</p><ul class="tags"><li>PHP</li><li>MySQL</li><li>Bootstrap</li><li>jQuery</li></ul><div class="links"><a href="https://etms-demo.great-site.net" target="_blank" rel="noopener" data-i18n="l_demo">Live demo ↗</a></div></article>
+<article class="card rv"><span class="role" data-i18n="r4">Developer</span><h3>Snake Game</h3><p data-i18n="p5">A playable snake game where you eat apples to grow. A small project built for fun.</p><ul class="tags"><li>JavaScript</li></ul><div class="links"><a href="https://snake-game-lac.vercel.app/" target="_blank" rel="noopener" data-i18n="l_play">Play it ↗</a></div></article>
+<article class="card rv"><span class="role" data-i18n="r5">Web developer</span><h3>Pixel Desktop Portfolio</h3><p data-i18n="p6">My first portfolio, built as a playful retro desktop with windows, icons and a terminal.</p><ul class="tags"><li>React</li><li>TypeScript</li><li>Tailwind CSS</li></ul><div class="links"><a href="https://portfilio-building.vercel.app/" target="_blank" rel="noopener" data-i18n="l_site">Live site ↗</a></div></article>
+<article class="card rv"><span class="role" data-i18n="r5">Web developer</span><h3>Professional Portfolio</h3><p data-i18n="p7">The site you’re looking at: one responsive page with light and dark themes, a downloadable CV and English, Japanese and Myanmar translations.</p><ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul><div class="links"><a href="https://professional-portfolio-one-teal.vercel.app" target="_blank" rel="noopener" data-i18n="l_site">Live site ↗</a><a href="https://github.com/EiChanMyat/Professional-Portfolio" target="_blank" rel="noopener">GitHub ↗</a></div></article>
 </div></div></section>
 
 <section id="education"><div class="wrap">
-<h2>Education and certificates</h2><p class="sub">Formal study plus the languages I’ve certified.</p>
+<h2 data-i18n="h_edu">Education and certificates</h2><p class="sub" data-i18n="sub_edu">Formal study plus the languages I’ve certified.</p>
 <div class="two">
 <ul class="tl rv">
-<li><h3>Software Engineering</h3><small>University of Information Technology, Yangon · 2022 – Present</small><p>Fifth year, with four years completed. Coursework includes Computer Vision, Data Analysis and Management, Distributed Programming and Software Construction and Evolution.</p></li>
+<li><h3 data-i18n="e1">Software Engineering</h3><small data-i18n="e1s">University of Information Technology, Yangon · 2022 – Present</small><p data-i18n="e1p">Fifth year, with four years completed. Coursework includes Computer Vision, Data Analysis and Management, Distributed Programming and Software Construction and Evolution.</p></li>
 </ul>
 <ul class="tl rv">
-<li><h3>FE Exam (ITPEC), passed</h3><small>Myanmar Computer Professionals Association · November 2026</small><p>Listed among the successful candidates.</p></li>
-<li><h3>JLPT N4, passed</h3><small>Japan Foundation and JEES · 2023</small><p>Now studying for N3.</p></li>
-<li><h3>Cambridge English: Key (KET)</h3><small>Cambridge Assessment English · 2018</small><p>CEFR A2, Pass with Merit.</p></li>
+<li><h3 data-i18n="e2">FE Exam (ITPEC), passed</h3><small data-i18n="e2s">Myanmar Computer Professionals Association · November 2026</small><p data-i18n="e2p">Listed among the successful candidates.</p></li>
+<li><h3 data-i18n="e3">JLPT N4, passed</h3><small data-i18n="e3s">Japan Foundation and JEES · 2023</small><p data-i18n="e3p">Now studying for N3.</p></li>
+<li><h3>Cambridge English: Key (KET)</h3><small>Cambridge Assessment English · 2018</small><p data-i18n="e4p">CEFR A2, Pass with Merit.</p></li>
 </ul>
 </div></div></section>
 
 <section id="community"><div class="wrap">
-<h2>Community and activities</h2><p class="sub">Teamwork and giving back matter to me as much as code.</p>
+<h2 data-i18n="h_comm">Community and activities</h2><p class="sub" data-i18n="sub_comm">Teamwork and giving back matter to me as much as code.</p>
 <div class="grid">
-<article class="card rv"><h3>UIT Fresher Welcome 2024</h3><p>Event volunteer. Received a Certificate of Appreciation from UIT for dedication, time and effort.</p></article>
-<article class="card rv"><h3>Htamane Festival</h3><p>Volunteered at this school festival event.</p></article>
-<article class="card rv"><h3>Regular blood donor</h3><p>Has donated blood 8 times so far.</p></article>
-<article class="card rv"><h3>Photography and chess clubs</h3><p>Member of both clubs.</p></article>
+<article class="card rv"><h3 data-i18n="c1">UIT Fresher Welcome 2024</h3><p data-i18n="c1p">Event volunteer. Received a Certificate of Appreciation from UIT for dedication, time and effort.</p></article>
+<article class="card rv"><h3 data-i18n="c2">Htamane Festival</h3><p data-i18n="c2p">Volunteered at this school festival event.</p></article>
+<article class="card rv"><h3 data-i18n="c3">Regular blood donor</h3><p data-i18n="c3p">Has donated blood 8 times so far.</p></article>
+<article class="card rv"><h3 data-i18n="c4">Photography and chess clubs</h3><p data-i18n="c4p">Member of both clubs.</p></article>
 </div></div></section>
 
 <section id="contact" class="contact"><div class="wrap">
-<h2>Let’s work together</h2><p class="sub">I’m open to internship opportunities. Send me a message and I’ll reply as soon as I can.</p>
+<h2 data-i18n="h_contact">Let’s work together</h2><p class="sub" data-i18n="sub_contact">I’m open to internship opportunities. Send me a message and I’ll reply as soon as I can.</p>
 <div class="cta"><a class="btn p" href="mailto:eichanmyat@uit.edu.mm">eichanmyat@uit.edu.mm</a><a class="btn s" href="https://www.linkedin.com/in/ei-chan-myat-6126a844b" target="_blank" rel="noopener">LinkedIn</a><a class="btn s" href="https://github.com/EiChanMyat" target="_blank" rel="noopener">GitHub</a></div>
 </div></section>
 </main>
-<footer><div class="wrap">© <span id="y">2026</span> Ei Chan Myat · Yangon, Myanmar</div></footer>
+<footer><div class="wrap">© <span id="y">2026</span> Ei Chan Myat · <span data-i18n="loc">Yangon, Myanmar</span></div></footer>
 
 <script>
 (function(){
 var r=document.documentElement;
+/* English is read from the page itself; D holds [Japanese, Myanmar] for each key. */
+var D={
+title:["Ei Chan Myat | ソフトウェア工学専攻の学生","Ei Chan Myat | ဆော့ဖ်ဝဲအင်ဂျင်နီယာ ကျောင်းသူ"],
+desc:["ヤンゴン在住のソフトウェア工学専攻の学生、Ei Chan Myatのポートフォリオ。フルスタックのWebアプリを開発しています。","ရန်ကုန်မြို့ နေ ဆော့ဖ်ဝဲအင်ဂျင်နီယာ ကျောင်းသူ Ei Chan Myat ၏ portfolio ဖြစ်ပြီး full-stack ဝက်ဘ်အက်ပ်များ ဖန်တီးပါသည်။"],
+lang:["言語","ဘာသာစကား"],
+theme:["ライト／ダークテーマを切り替え","အလင်း/အမှောင် theme ပြောင်းရန်"],
+alt:["Ei Chan Myat のポートレート","Ei Chan Myat ၏ ဓာတ်ပုံ"],
+n_about:["自己紹介","ကျွန်မအကြောင်း"],n_skills:["スキル","ကျွမ်းကျင်မှုများ"],n_projects:["プロジェクト","ပရောဂျက်များ"],n_education:["学歴","ပညာရေး"],n_community:["活動","လူမှုရေးလုပ်ငန်းများ"],n_contact:["連絡先","ဆက်သွယ်ရန်"],
+eye:["ソフトウェア工学専攻の学生","ဆော့ဖ်ဝဲအင်ဂျင်နီယာ ကျောင်းသူ"],
+motto:["アイデアを形にすることが大好きです。","စိတ်ကူးတွေကို အကောင်အထည်ဖော်ရတာ အရမ်းကြိုက်ပါတယ်။"],
+lead:["ヤンゴンの情報技術大学（UIT）でフルスタックのWebアプリを開発しています。素晴らしいチームから学びながら、役に立つソフトウェアをリリースできるインターンシップを探しています。","ရန်ကုန်မြို့ သတင်းအချက်အလက်နည်းပညာတက္ကသိုလ် (UIT) မှာ full-stack ဝက်ဘ်အက်ပ်တွေ တည်ဆောက်နေပါတယ်။ အဖွဲ့ကောင်းတစ်ခုဆီက သင်ယူရင်း အသုံးဝင်တဲ့ ဆော့ဖ်ဝဲတွေ ထုတ်လုပ်နိုင်မယ့် အလုပ်သင်အခွင့်အလမ်းကို ရှာဖွေနေပါတယ်။"],
+cta1:["お問い合わせ","ဆက်သွယ်ရန်"],cta2:["履歴書をダウンロード","CV ဒေါင်းလုဒ်လုပ်ရန်"],
+h_about:["自己紹介","ကျွန်မအကြောင်း"],sub_about:["好奇心旺盛で努力家、いつも学び続けています。","စူးစမ်းလိုစိတ်ရှိပြီး ကြိုးစားကာ အမြဲလေ့လာနေသူပါ။"],
+a1:["ヤンゴンのUITでソフトウェア工学を学ぶ5年生です。JavaとPHPから始め、フルスタックのWeb開発へと成長しました。","ရန်ကုန်က UIT မှာ ဆော့ဖ်ဝဲအင်ဂျင်နီယာ ပဉ္စမနှစ် တက်နေတဲ့ ကျောင်းသူပါ။ Java နဲ့ PHP ကနေ စတင်ပြီး full-stack ဝက်ဘ်ဖွံ့ဖြိုးရေးဆီ တိုးတက်လာခဲ့ပါတယ်။"],
+a2:["一番楽しいのは、アイデアを人が実際に使えるものにすることです。たとえば、ゲーム要素のある習慣管理アプリ「Toma」がそうです。","ကျွန်မ အကြိုက်ဆုံးက စိတ်ကူးတစ်ခုကို လူတွေ တကယ်သုံးနိုင်တဲ့ အရာအဖြစ် ပြောင်းလဲပေးရတာပါ။ ဥပမာ ကျွန်မရဲ့ gamified အကျင့်ခြေရာခံ အက်ပ် Toma လိုမျိုးပေါ့။"],
+a3:["日本語も勉強しています。JLPT N4に合格し、現在はN3に向けて準備中です。日本の職場文化の規律、時間厳守、チームワークを尊敬していることが理由の一つです。誠実で責任感があり、学ぶ意欲の高い同僚として頼っていただけます。","ဂျပန်ဘာသာကိုလည်း လေ့လာနေပါတယ်။ JLPT N4 အောင်မြင်ပြီး N3 အတွက် ပြင်ဆင်နေပါတယ်။ ဂျပန်အလုပ်ယဉ်ကျေးမှုရဲ့ စည်းကမ်း၊ အချိန်တိကျမှုနဲ့ အဖွဲ့လိုက်လုပ်ဆောင်မှုကို လေးစားလို့ပါ။ လုပ်ဖော်ကိုင်ဖက်တွေက ကျွန်မကို ရိုးသား၊ တာဝန်ယူတတ်ပြီး သင်ယူလိုစိတ်ပြင်းပြတဲ့သူအဖြစ် အားကိုးနိုင်ပါတယ်။"],
+f1:["所在地","နေထိုင်ရာ"],f1v:["ミャンマー・ヤンゴン","မြန်မာ၊ ရန်ကုန်"],f2:["専攻","လေ့လာနေသည့်ဘာသာ"],f2v:["UIT ソフトウェア工学","ဆော့ဖ်ဝဲအင်ဂျင်နီယာ၊ UIT"],f3:["言語","ဘာသာစကား"],f3v:["英語、日本語（N4）","အင်္ဂလိပ်၊ ဂျပန် (N4)"],f4:["学習中","လေ့လာနေသည်"],f5:["コード以外","ဝါသနာ"],f5v:["写真、チェス","ဓာတ်ပုံရိုက်ခြင်း၊ စစ်တုရင်"],
+h_skills:["スキル","ကျွမ်းကျင်မှုများ"],sub_skills:["よく使うツールと、これから伸ばしていくツール。","အသုံးအများဆုံး ကိရိယာတွေနဲ့ ဆက်လက်တိုးတက်နေတဲ့ ကိရိယာတွေပါ။"],
+sk1:["プログラミング言語","ပရိုဂရမ်မင်း ဘာသာစကားများ"],sk2:["フロントエンド","Frontend"],sk3:["データとバックエンド","ဒေတာနှင့် Backend"],sk4:["ツール","ကိရိယာများ"],
+note:["実線のタグは得意なツール、破線のタグは学習中のツールです。","ဘောင်အပြည့်ပါတာတွေက ကျွမ်းကျင်တဲ့ ကိရိယာတွေ၊ မျဉ်းပြတ်ဘောင်တွေက လေ့လာနေဆဲ ကိရိယာတွေပါ။"],
+h_projects:["プロジェクト","ပရောဂျက်များ"],sub_projects:["これまでに作ったものの一部です。フルスタックアプリからカメラを使った省エネシステムまであります。","ကျွန်မ တည်ဆောက်ခဲ့တာတွေထဲက တချို့ပါ။ full-stack အက်ပ်တွေကစပြီး ကင်မရာအခြေပြု လျှပ်စစ်ချွေတာရေး စနစ်အထိ ပါဝင်ပါတယ်။"],
+r1:["フロントエンド・管理ダッシュボード開発","Front-end နှင့် admin dashboard ဖန်တီးသူ"],r2:["フロントエンド・UI開発","Front-end နှင့် UI ဖန်တီးသူ"],r3:["ソフトウェア開発者","ဆော့ဖ်ဝဲ ဖန်တီးသူ"],r4:["開発者","ဖန်တီးသူ"],r5:["Web開発者","ဝက်ဘ် ဖန်တီးသူ"],
+p1:["ヤンゴン向けのマルチロール型フードデリバリープラットフォーム。顧客・レストラン・配達員・管理者の4種類のユーザー、検索、リアルタイムの注文追跡、管理ダッシュボードを備えています。","ရန်ကုန်မြို့အတွက် အသုံးပြုသူ လေးမျိုး (ဝယ်ယူသူ၊ စားသောက်ဆိုင်၊ ပို့ဆောင်သူနှင့် admin) ပါဝင်တဲ့ အစားအသောက်ပို့ဆောင်ရေး ပလက်ဖောင်းပါ။ ရှာဖွေမှု၊ အော်ဒါကို တိုက်ရိုက်ခြေရာခံမှုနဲ့ admin dashboard တို့ ပါဝင်ပါတယ်။"],
+p2:["YOLOv8でWebカメラ映像から部屋に人がいるかを検知し、FastAPIバックエンドを通じて自動的に省エネを行います。","YOLOv8 ဖြင့် ဝက်ဘ်ကမ်ကင်မရာမှ အခန်းထဲမှာ လူရှိမရှိ ဖော်ထုတ်ပြီး FastAPI backend မှတစ်ဆင့် လျှပ်စစ်ကို အလိုအလျောက် ချွေတာပေးပါတယ်။"],
+p3:["ゲーム要素のあるセルフケアアプリ。集中タイマー、気分日記、ToDoリスト、家計簿、実績機能があります。","အာရုံစူးစိုက်မှု အချိန်တိုင်းကိရိယာ၊ စိတ်ခံစားချက်မှတ်တမ်း၊ လုပ်စရာစာရင်း၊ ငွေကြေးခြေရာခံမှုနဲ့ အောင်မြင်မှုတံဆိပ်တွေပါတဲ့ gamified ကိုယ့်ကိုယ်ကိုယ်ပြုစုစောင့်ရှောက်ရေး အက်ပ်ပါ။"],
+p4:["従業員とタスクを管理し、出勤管理、日報、通知、チャット機能を備えています。オープンソースをベースに開発しました。","ဝန်ထမ်းနှင့် တာဝန်များကို စီမံပြီး တက်ရောက်မှု၊ နေ့စဉ်အစီရင်ခံစာ၊ အသိပေးချက်နဲ့ chat တို့ ပါဝင်ပါတယ်။ open-source အခြေခံပေါ် တည်ဆောက်ထားပါတယ်။"],
+p5:["リンゴを食べて大きくなる、遊べるスネークゲーム。楽しみで作った小さなプロジェクトです。","ပန်းသီးစားပြီး ကြီးထွားရတဲ့ ကစားလို့ရတဲ့ မြွေဂိမ်းပါ။ ပျော်ရွှင်ဖို့ ဖန်တီးခဲ့တဲ့ ပရောဂျက်ငယ်လေးပါ။"],
+p6:["最初のポートフォリオ。ウィンドウ、アイコン、ターミナルを備えた、遊び心のあるレトロなデスクトップ風に作りました。","ကျွန်မရဲ့ ပထမဆုံး portfolio ပါ။ ဝင်းဒိုး၊ အိုင်ကွန်နဲ့ terminal ပါတဲ့ ပျော်စရာ retro desktop ပုံစံနဲ့ ဖန်တီးထားပါတယ်။"],
+p7:["今ご覧いただいているサイトです。ライト／ダークテーマ、CVのダウンロード、英語・日本語・ミャンマー語の切り替えに対応した、レスポンシブな1ページ構成です。","ယခု ကြည့်ရှုနေတဲ့ ဝက်ဘ်ဆိုက်ပါ။ အလင်း/အမှောင် theme၊ CV ဒေါင်းလုဒ်နဲ့ အင်္ဂလိပ်၊ ဂျပန်၊ မြန်မာ ဘာသာပြောင်းလဲမှုတို့ ပါတဲ့ တစ်မျက်နှာတည်း responsive ဆိုက်ပါ။"],
+l_demo:["デモを見る ↗","တိုက်ရိုက်ကြည့်ရန် ↗"],l_play:["遊ぶ ↗","ကစားကြည့်ရန် ↗"],l_site:["サイトを見る ↗","ဆိုက်ကြည့်ရန် ↗"],
+h_edu:["学歴と資格","ပညာရေးနှင့် လက်မှတ်များ"],sub_edu:["大学での学びと、認定を受けた語学力。","တက္ကသိုလ်ပညာရေးနှင့် လက်မှတ်ရထားသော ဘာသာစကားများ။"],
+e1:["ソフトウェア工学","ဆော့ဖ်ဝဲအင်ဂျင်နီယာ"],e1s:["情報技術大学（UIT）、ヤンゴン · 2022年〜現在","သတင်းအချက်အလက်နည်းပညာတက္ကသိုလ်၊ ရန်ကုန် · 2022 – ယနေ့အထိ"],
+e1p:["5年生（4年次修了）。履修科目はコンピュータビジョン、データ分析・管理、分散プログラミング、ソフトウェアの構築と進化など。","ပဉ္စမနှစ် (လေးနှစ် ပြီးစီးပြီး)။ သင်ယူခဲ့တဲ့ ဘာသာရပ်တွေထဲမှာ Computer Vision၊ ဒေတာခွဲခြမ်းစိတ်ဖြာမှုနှင့် စီမံခန့်ခွဲမှု၊ Distributed Programming နဲ့ Software Construction and Evolution တို့ ပါဝင်ပါတယ်။"],
+e2:["基本情報技術者試験（FE、ITPEC）合格","FE စာမေးပွဲ (ITPEC) အောင်မြင်"],e2s:["ミャンマーコンピュータ専門家協会 · 2026年11月","မြန်မာနိုင်ငံ ကွန်ပျူတာပညာရှင်များအသင်း · 2026 နိုဝင်ဘာ"],e2p:["合格者として名前が掲載されました。","အောင်စာရင်းမှာ ပါဝင်ခဲ့ပါတယ်။"],
+e3:["JLPT N4 合格","JLPT N4 အောင်မြင်"],e3s:["国際交流基金・日本国際教育支援協会（JEES） · 2023年","ဂျပန်ဖောင်ဒေးရှင်းနှင့် JEES · 2023"],e3p:["現在はN3を目指して勉強中です。","ယခု N3 အတွက် လေ့လာနေပါတယ်။"],
+e4p:["CEFR A2、Pass with Merit（優良）で合格。","CEFR A2၊ Pass with Merit ဖြင့် အောင်မြင်ခဲ့ပါတယ်။"],
+h_comm:["コミュニティ活動","လူမှုအသိုင်းအဝိုင်း လှုပ်ရှားမှုများ"],sub_comm:["コードと同じくらい、チームワークと社会への貢献を大切にしています。","ကုဒ်လိုပဲ အဖွဲ့လိုက်လုပ်ဆောင်မှုနဲ့ လူမှုအသိုင်းအဝိုင်းကို ပြန်လည်ပံ့ပိုးမှုကိုလည်း တန်ဖိုးထားပါတယ်။"],
+c1:["UIT新入生歓迎会 2024","UIT ကျောင်းသားသစ် ကြိုဆိုပွဲ 2024"],c1p:["イベントボランティア。献身的な活動と時間・労力に対し、UITから感謝状をいただきました。","ပွဲကူညီစေတနာ့ဝန်ထမ်း။ အချိန်နဲ့ အားထုတ်မှုတွေ ပေးဆပ်ခဲ့တဲ့အတွက် UIT က ကျေးဇူးတင်လွှာ ပေးအပ်ခဲ့ပါတယ်။"],
+c2:["ထမနဲပွဲ（Htamane Festival）","ထမနဲပွဲတော်"],c2p:["この学校の祭りイベントでボランティアを務めました。","ဒီကျောင်းပွဲတော်မှာ စေတနာ့ဝန်ထမ်း ပါဝင်ခဲ့ပါတယ်။"],
+c3:["定期的な献血者","ပုံမှန် သွေးလှူဒါန်းသူ"],c3p:["これまでに8回献血しました。","ယခုအထိ သွေး 8 ကြိမ် လှူဒါန်းခဲ့ပါတယ်။"],
+c4:["写真部とチェス部","ဓာတ်ပုံနှင့် စစ်တုရင် ကလပ်များ"],c4p:["両方のクラブに所属しています。","ကလပ်နှစ်ခုစလုံးမှာ အဖွဲ့ဝင်ပါ။"],
+h_contact:["ぜひ一緒に働きましょう","အတူတူ လုပ်ကိုင်ကြရအောင်"],sub_contact:["インターンシップの機会を探しています。メッセージをいただければ、できるだけ早く返信します。","အလုပ်သင်အခွင့်အလမ်းတွေကို ကြိုဆိုပါတယ်။ မက်ဆေ့ချ်ပို့ပါ၊ တတ်နိုင်သမျှ မြန်မြန် ပြန်ကြားပါမယ်။"],
+loc:["ミャンマー・ヤンゴン","မြန်မာ၊ ရန်ကုန်"]
+};
+var L=['en','ja','my'],EN={},meta=document.querySelector('meta[name="description"]');
+EN.title=document.title;EN.desc=meta.getAttribute('content');
+document.querySelectorAll('[data-i18n]').forEach(function(e){EN[e.dataset.i18n]=e.textContent});
+document.querySelectorAll('[data-i18n-alt]').forEach(function(e){EN[e.dataset.i18nAlt]=e.alt});
+document.querySelectorAll('[data-i18n-aria]').forEach(function(e){EN[e.dataset.i18nAria]=e.getAttribute('aria-label')});
+function tr(k,l){var i=L.indexOf(l);return i<1?EN[k]:(D[k]&&D[k][i-1])||EN[k]}
+function setLang(l){
+if(L.indexOf(l)<0)l='en';
+r.setAttribute('lang',l);
+document.querySelectorAll('[data-i18n]').forEach(function(e){e.textContent=tr(e.dataset.i18n,l)});
+document.querySelectorAll('[data-i18n-alt]').forEach(function(e){e.alt=tr(e.dataset.i18nAlt,l)});
+document.querySelectorAll('[data-i18n-aria]').forEach(function(e){e.setAttribute('aria-label',tr(e.dataset.i18nAria,l))});
+document.title=tr('title',l);meta.setAttribute('content',tr('desc',l));
+document.querySelectorAll('#lang button').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.l===l))});
+try{localStorage.setItem('lang',l)}catch(e){}
+}
+document.getElementById('lang').addEventListener('click',function(ev){var b=ev.target.closest('button');if(b)setLang(b.dataset.l)});
+var saved=null;try{saved=localStorage.getItem('lang')}catch(e){}
+var guess=(navigator.language||'en').slice(0,2).toLowerCase();
+var start=saved||(guess==='ja'?'ja':guess==='my'?'my':'en');
+if(start!=='en')setLang(start);
+
 try{var t=localStorage.getItem('theme');if(t)r.setAttribute('data-theme',t)}catch(e){}
 document.getElementById('theme').addEventListener('click',function(){
 var dark=r.getAttribute('data-theme')?r.getAttribute('data-theme')==='dark':matchMedia('(prefers-color-scheme:dark)').matches;

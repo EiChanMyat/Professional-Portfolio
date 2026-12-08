@@ -12,6 +12,7 @@ I love making ideas come true. This site presents my skills, projects, education
 
 - Single responsive page that works on desktop, tablet and phone
 - Light and dark mode, with a toggle in the top bar
+- Language switcher for English, Japanese (日本語) and Myanmar (မြန်မာ). The choice is remembered, and the first visit follows the browser language
 - Sections for About, Skills, Projects, Education and certificates, Community, and Contact
 - Project cards with live demo and GitHub links
 - Downloadable CV (`resume.pdf`)
@@ -21,7 +22,7 @@ I love making ideas come true. This site presents my skills, projects, education
 
 - HTML5 and CSS3 (custom properties for theming)
 - Vanilla JavaScript (no frameworks, no build step)
-- Google Fonts: Fraunces and Inter
+- Google Fonts: Fraunces, Inter, Noto Sans JP and Noto Sans Myanmar
 - Hosted on Vercel
 
 ## Project structure
@@ -52,7 +53,8 @@ npx serve .
 
 ## Update the content
 
-- Edit the text, links and projects directly in `index.html`.
+- Edit the English text, links and projects directly in `index.html`.
+- Translations live in the `D` object at the bottom of `index.html`. Each key holds `[Japanese, Myanmar]`. When you add text, give the element a `data-i18n="key"` attribute and add that key to `D`.
 - Replace `resume.pdf` and `profile.jpg` with new files that have the same names.
 
 ## Contact
